@@ -30,7 +30,7 @@ namespace Smart.ValueTypes.Types.Units
         private const decimal MaxMeters = decimal.MaxValue / MillimeterPerMeter;
         private const decimal MaxKilometers = decimal.MaxValue / MillimeterPerKilometer;
         private const decimal MaxInches = decimal.MaxValue / MillimeterPerInch;
-        private const decimal MaxFoots = decimal.MaxValue / MillimeterPerFoot;
+        private const decimal MaxFeet = decimal.MaxValue / MillimeterPerFoot;
         private const decimal MaxYards = decimal.MaxValue / MillimeterPerYard;
         private const decimal MaxMiles = decimal.MaxValue / MillimeterPerMile;
         private const decimal MaxNauticalMiles = decimal.MaxValue / MillimeterPerNauticalMile;
@@ -45,7 +45,7 @@ namespace Smart.ValueTypes.Types.Units
         public decimal Kilometers => decimal.Round(_value / MillimeterPerKilometer, 12);
 
         public decimal Inches => decimal.Round(_value / MillimeterPerInch, 12);
-        public decimal Foots => decimal.Round(_value / MillimeterPerFoot, 12);
+        public decimal Feet => decimal.Round(_value / MillimeterPerFoot, 12);
         public decimal Yards => decimal.Round(_value / MillimeterPerYard, 12);
         public decimal Miles => decimal.Round(_value / MillimeterPerMile, 12);
         
@@ -175,9 +175,9 @@ namespace Smart.ValueTypes.Types.Units
         /// <exception cref="ArgumentOutOfRangeException">
         /// Throws if the provided value is too large and would cause an overflow when converted to millimeters.
         /// </exception>
-        public static Length FromFoots(decimal value)
+        public static Length FromFeet(decimal value)
         {
-            if (value is > MaxFoots or < -MaxFoots)
+            if (value is > MaxFeet or < -MaxFeet)
                 throw new ArgumentOutOfRangeException(nameof(value), value, OutOfRangeMessage);
 
             var millimeters = decimal.Round(decimal.Round(value * MillimeterPerFoot, 12), 12);
@@ -402,12 +402,12 @@ namespace Smart.ValueTypes.Types.Units
         /// <c>true</c> if the value is within the supported range and a Length value is successfully created.
         /// <c>false</c> if the value is out of range or if an error occurs during the conversion.
         /// </returns>
-        public static bool TryFromFoots(decimal value, out Length output)
+        public static bool TryFromFeet(decimal value, out Length output)
         {
             try
             {
                 // out of range?
-                if (value is > MaxFoots or < -MaxFoots)
+                if (value is > MaxFeet or < -MaxFeet)
                 {
                     output = default;
                     return false;

@@ -25,7 +25,7 @@ namespace Smart.ValueTypes.UnitTests.Units
             Assert.Equal(0m, result.Meters);
             Assert.Equal(0m, result.Kilometers);
             Assert.Equal(0m, result.Inches);
-            Assert.Equal(0m, result.Foots);
+            Assert.Equal(0m, result.Feet);
             Assert.Equal(0m, result.Yards);
             Assert.Equal(0m, result.Miles);
             Assert.Equal(0m, result.NauticalMiles);
@@ -46,7 +46,7 @@ namespace Smart.ValueTypes.UnitTests.Units
             Assert.InRange(result.Meters, testCase.Meters - 0.000000000001m, result.Meters);
             Assert.InRange(result.Kilometers, testCase.Kilometers - 0.000000000001m, result.Kilometers);
             Assert.InRange(result.Inches, testCase.Inches - 0.000000000001m, result.Inches);
-            Assert.InRange(result.Foots, testCase.Foots - 0.000000000001m, result.Foots);
+            Assert.InRange(result.Feet, testCase.Feet - 0.000000000001m, result.Feet);
             Assert.InRange(result.Yards , testCase.Yards - 0.000000000001m, result.Yards);
             Assert.InRange(result.Miles , testCase.Miles - 0.000000000001m, result.Miles);
             Assert.InRange(result.NauticalMiles , testCase.NauticalMiles - 0.000000000001m, result.NauticalMiles);
@@ -168,10 +168,10 @@ namespace Smart.ValueTypes.UnitTests.Units
         
         [Theory]
         [MemberData(nameof(LengthTestData.ValidValues), MemberType = typeof(LengthTestData))]
-        public void FromFoots_ValidInput_ShouldReturnObject(ValidLengthTestCase testCase)
+        public void FromFeet_ValidInput_ShouldReturnObject(ValidLengthTestCase testCase)
         {
             // act
-            var result = Length.FromFoots(testCase.Foots);
+            var result = Length.FromFeet(testCase.Feet);
             
             // assert
             Assert.Equal(testCase.Millimeters, (decimal)result);
@@ -179,10 +179,10 @@ namespace Smart.ValueTypes.UnitTests.Units
         
         [Theory]
         [MemberData(nameof(LengthTestData.InvalidValues), MemberType = typeof(LengthTestData))]
-        public void FromFoots_WrongInput_ShouldThrowException(WrongLengthTestCase testCase)
+        public void FromFeet_WrongInput_ShouldThrowException(WrongLengthTestCase testCase)
         {
             // act
-            var result = Record.Exception(() => Length.FromFoots(testCase.Value));
+            var result = Record.Exception(() => Length.FromFeet(testCase.Value));
             
             // assert
             Assert.Equal(typeof(ArgumentOutOfRangeException), result?.GetType());
@@ -380,10 +380,10 @@ namespace Smart.ValueTypes.UnitTests.Units
         
         [Theory]
         [MemberData(nameof(LengthTestData.ValidValues), MemberType = typeof(LengthTestData))]
-        public void TryFromFoots_ValidInput_ShouldReturnObject(ValidLengthTestCase testCase)
+        public void TryFromFeet_ValidInput_ShouldReturnObject(ValidLengthTestCase testCase)
         {
             // act
-            var result = Length.TryFromFoots(testCase.Foots, out var length);
+            var result = Length.TryFromFeet(testCase.Feet, out var length);
             
             // assert
             Assert.True(result);
@@ -392,10 +392,10 @@ namespace Smart.ValueTypes.UnitTests.Units
         
         [Theory]
         [MemberData(nameof(LengthTestData.InvalidValues), MemberType = typeof(LengthTestData))]
-        public void TryFromFoots_WrongInput_ShouldReturnFalse(WrongLengthTestCase testCase)
+        public void TryFromFeet_WrongInput_ShouldReturnFalse(WrongLengthTestCase testCase)
         {
             // act
-            var result = Length.TryFromFoots(testCase.Value, out var length);
+            var result = Length.TryFromFeet(testCase.Value, out var length);
             
             // assert
             Assert.False(result);
