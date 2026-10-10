@@ -8,7 +8,7 @@ namespace Smart.ValueTypes.Types.Numeric
     /// Value type for a numeric value that is guaranteed to be within a specified minimum and maximum range
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidBoundedNumberException"></exception>
+    /// <exception cref="InvalidBoundedNumberException">Thrown if the value is not a valid BoundedNumber.</exception>
     public readonly record struct BoundedNumber<T> : IValueType<T, BoundedNumber<T>> 
         where T : INumber<T>
     {
@@ -45,7 +45,7 @@ namespace Smart.ValueTypes.Types.Numeric
         /// <param name="value"></param>
         /// <param name="minValue"></param>
         /// <param name="maxValue"></param>
-        /// <exception cref="InvalidBoundedNumberException"></exception>
+        /// <exception cref="InvalidBoundedNumberException">Thrown if the value is not a valid BoundedNumber.</exception>
         public BoundedNumber(T value, T minValue, T maxValue)
         {
             var result = ValidateFormat(ref value, ref minValue, ref maxValue);

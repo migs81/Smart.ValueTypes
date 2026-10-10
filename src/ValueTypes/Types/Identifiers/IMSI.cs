@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers
     /// Value type for International Mobile Subscriber Identity (IMSI).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidImsiException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidImsiException">Thrown if the value is not a valid IMSI.</exception>
     public readonly record struct IMSI : IValueType<string, IMSI>
     {
         #region fields
@@ -43,9 +43,9 @@ namespace Smart.ValueTypes.Types.Identifiers
         /// Initializes a new instance of the <see cref="IMSI"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidImsiException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidImsiException">Thrown if the value is not a valid IMSI.</exception>
         public IMSI(string value)
         {
             var result = ValidateFormat(ref value);

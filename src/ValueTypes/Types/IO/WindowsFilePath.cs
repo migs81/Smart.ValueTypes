@@ -9,9 +9,9 @@ namespace Smart.ValueTypes.Types.IO
     /// Value type for Microsoft Windows file paths.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidWindowsFilePathException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidWindowsFilePathException">Thrown if the value is not a valid WindowsFilePath.</exception>
     public readonly record struct WindowsFilePath : IValueType<string, WindowsFilePath>
     {
         #region fields
@@ -47,9 +47,9 @@ namespace Smart.ValueTypes.Types.IO
         /// Initializes a new instance of the <see cref="WindowsFilePath"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidWindowsFilePathException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidWindowsFilePathException">Thrown if the value is not a valid WindowsFilePath.</exception>
         public WindowsFilePath(string value)
         {
             var result = ValidateFormat(ref value);

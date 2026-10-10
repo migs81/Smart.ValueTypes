@@ -10,7 +10,7 @@ namespace Smart.ValueTypes.Types.ColorModels
     /// RedDifference: -0.5 – +0.5
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidYCbCrException"></exception>
+    /// <exception cref="InvalidYCbCrException">Thrown if the value is not a valid YCbCr.</exception>
     public readonly record struct YCbCr : IValueType<float, float, float, YCbCr>
     {
         #region fields
@@ -49,7 +49,7 @@ namespace Smart.ValueTypes.Types.ColorModels
         /// <param name="luma">0 - 100</param>
         /// <param name="blueDifference">-128 - +127</param>
         /// <param name="redDifference">-128 - +127</param>
-        /// <exception cref="InvalidYCbCrException"></exception>
+        /// <exception cref="InvalidYCbCrException">Thrown if the value is not a valid YCbCr.</exception>
         public YCbCr(float luma, float blueDifference, float redDifference)
         {
             var result = ValidateFormat(ref luma, ref blueDifference, ref redDifference);

@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers.ISBNs
     /// Value type for Universally Unique Lexicographically Sortable Identifier (ISBN-13).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIsbn13Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIsbn13Exception">Thrown if the value is not a valid ISBN13.</exception>
     public readonly record struct ISBN13 : IValueType<string, ISBN13>
     {
         #region fields
@@ -50,9 +50,9 @@ namespace Smart.ValueTypes.Types.Identifiers.ISBNs
         /// Initializes a new instance of the <see cref="ISBN13"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIsbn13Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIsbn13Exception">Thrown if the value is not a valid ISBN13.</exception>
         public ISBN13(string value)
         {
             var result = ValidateFormat(ref value);

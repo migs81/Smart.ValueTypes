@@ -8,7 +8,7 @@ namespace Smart.ValueTypes.Types.Numeric
     /// Value type for a numeric range
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidNumberRangeException"></exception>
+    /// <exception cref="InvalidNumberRangeException">Thrown if the value is not a valid NumberRange.</exception>
     public readonly record struct NumberRange<T> : IValueType<T, NumberRange<T>> 
         where T : INumber<T>
     {
@@ -40,7 +40,7 @@ namespace Smart.ValueTypes.Types.Numeric
         /// </summary>
         /// <param name="minValue"></param>
         /// <param name="maxValue"></param>
-        /// <exception cref="InvalidNumberRangeException"></exception>
+        /// <exception cref="InvalidNumberRangeException">Thrown if the value is not a valid NumberRange.</exception>
         public NumberRange(T minValue, T maxValue)
         {
             var result = ValidateFormat(ref minValue, ref maxValue);

@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers
     /// Value type for Universally Unique Lexicographically Sortable Identifier (NanoId).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidNanoIdException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidNanoIdException">Thrown if the value is not a valid NanoId.</exception>
     public readonly record struct NanoId : IValueType<string, NanoId>
     {
         #region fields
@@ -40,9 +40,9 @@ namespace Smart.ValueTypes.Types.Identifiers
         /// Initializes a new instance of the <see cref="NanoId"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidNanoIdException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidNanoIdException">Thrown if the value is not a valid NanoId.</exception>
         public NanoId(string value)
         {
             var result = ValidateFormat(ref value);

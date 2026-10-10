@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Bank
     /// Bank Identifier Code (ISO 9362)
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidBicException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidBicException">Thrown if the value is not a valid BIC.</exception>
     public readonly record struct BIC : IValueType<string, BIC>
     {
         #region fields
@@ -43,9 +43,9 @@ namespace Smart.ValueTypes.Types.Bank
         /// Initializes a new instance of the <see cref="BIC"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidBicException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidBicException">Thrown if the value is not a valid BIC.</exception>
         public BIC(string value)
         {
             var result = ValidateFormat(ref value);

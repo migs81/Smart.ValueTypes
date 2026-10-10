@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
     /// Value type for the austrian street code (SKZ/Straßenkennziffer).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidAustrianStreetCodeException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidAustrianStreetCodeException">Thrown if the value is not a valid AustrianStreetCode.</exception>
     public readonly record struct AustrianStreetCode : IValueType<int, AustrianStreetCode>
     {
         #region fields
@@ -40,9 +40,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
         /// Initializes a new instance of the <see cref="AustrianStreetCode"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidAustrianStreetCodeException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidAustrianStreetCodeException">Thrown if the value is not a valid AustrianStreetCode.</exception>
         public AustrianStreetCode(string value)
         {
             var result = ValidateFormat(ref value);

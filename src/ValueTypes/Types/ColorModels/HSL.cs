@@ -10,7 +10,7 @@ namespace Smart.ValueTypes.Types.ColorModels
     /// Lightness: 0 – 1
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidHslException"></exception>
+    /// <exception cref="InvalidHslException">Thrown if the value is not a valid HSL.</exception>
     public readonly record struct HSL : IValueType<float, float, float, HSL>
     {
         #region fields
@@ -49,7 +49,7 @@ namespace Smart.ValueTypes.Types.ColorModels
         /// <param name="hue">0 – 360°</param>
         /// <param name="saturation">0 – 1</param>
         /// <param name="lightness">0 – 1</param>
-        /// <exception cref="InvalidHslException"></exception>
+        /// <exception cref="InvalidHslException">Thrown if the value is not a valid HSL.</exception>
         public HSL(float hue, float saturation, float lightness)
         {
             var result = ValidateFormat(ref hue, ref saturation, ref lightness);

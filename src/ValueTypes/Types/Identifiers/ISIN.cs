@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers
     /// Value type for International Securities Identification Number (ISIN - ISO 6166).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIsinException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIsinException">Thrown if the value is not a valid ISIN.</exception>
     public readonly record struct ISIN : IValueType<string, ISIN>
     {
         #region fields
@@ -49,9 +49,9 @@ namespace Smart.ValueTypes.Types.Identifiers
         /// Initializes a new instance of the <see cref="ISIN"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIsinException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIsinException">Thrown if the value is not a valid ISIN.</exception>
         public ISIN(string value)
         {
             var result = ValidateFormat(ref value);

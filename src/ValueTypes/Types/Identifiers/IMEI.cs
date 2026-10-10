@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers
     /// Value type for International Mobile Equipment Identity (IMEI).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidImeiException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidImeiException">Thrown if the value is not a valid IMEI.</exception>
     public readonly record struct IMEI : IValueType<string, IMEI>
     {
         #region fields
@@ -45,9 +45,9 @@ namespace Smart.ValueTypes.Types.Identifiers
         /// Initializes a new instance of the <see cref="IMEI"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidImeiException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidImeiException">Thrown if the value is not a valid IMEI.</exception>
         public IMEI(string value)
         {
             var result = ValidateFormat(ref value);

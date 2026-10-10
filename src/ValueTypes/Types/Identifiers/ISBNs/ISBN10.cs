@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers.ISBNs
     /// Value type for Universally Unique Lexicographically Sortable Identifier (ISBN10).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIsbn10Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIsbn10Exception">Thrown if the value is not a valid ISBN10.</exception>
     public readonly record struct ISBN10 : IValueType<string, ISBN10>
     {
         #region fields
@@ -60,9 +60,9 @@ namespace Smart.ValueTypes.Types.Identifiers.ISBNs
         /// Initializes a new instance of the <see cref="ISBN10"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIsbn10Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIsbn10Exception">Thrown if the value is not a valid ISBN10.</exception>
         public ISBN10(string value)
         {
             var result = ValidateFormat(ref value);

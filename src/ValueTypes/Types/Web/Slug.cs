@@ -9,9 +9,9 @@ namespace Smart.ValueTypes.Types.Web
     /// Represents a URL-friendly string used to identify a resource.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidSlugException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidSlugException">Thrown if the value is not a valid Slug.</exception>
     public readonly record struct Slug : IValueType<string, Slug>
     {
         #region fields
@@ -42,9 +42,9 @@ namespace Smart.ValueTypes.Types.Web
         /// Initializes a new instance of the <see cref="Slug"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidSlugException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidSlugException">Thrown if the value is not a valid Slug.</exception>
         public Slug(string value)
         {
             var result = ValidateFormat(ref value);

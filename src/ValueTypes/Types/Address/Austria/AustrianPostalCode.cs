@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
     /// Value type for the austrian postal code (Postleitzahl).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidAustrianPostalCodeException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidAustrianPostalCodeException">Thrown if the value is not a valid AustrianPostalCode.</exception>
     public readonly record struct AustrianPostalCode : IValueType<int, AustrianPostalCode>
     {
         #region fields
@@ -46,9 +46,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
         /// Initializes a new instance of the <see cref="AustrianPostalCode"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidAustrianPostalCodeException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidAustrianPostalCodeException">Thrown if the value is not a valid AustrianPostalCode.</exception>
         public AustrianPostalCode(string value)
         {
             var result = ValidateFormat(ref value);

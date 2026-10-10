@@ -7,7 +7,7 @@ namespace Smart.ValueTypes.Types.Graphics
     /// Value type for opacity.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidOpacityException"></exception>
+    /// <exception cref="InvalidOpacityException">Thrown if the value is not a valid Opacity.</exception>
     public readonly record struct Opacity : IValueType<double, Opacity>
     {
         #region fields
@@ -39,7 +39,7 @@ namespace Smart.ValueTypes.Types.Graphics
         /// Initializes a new instance of the <see cref="Opacity"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidOpacityException"></exception>
+        /// <exception cref="InvalidOpacityException">Thrown if the value is not a valid Opacity.</exception>
         public Opacity(double value)
         {
             var result = ValidateFormat(ref value);

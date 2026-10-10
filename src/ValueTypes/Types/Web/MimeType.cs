@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Web
     /// Value type for International Mobile Equipment Identity (MimeType).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidMimeTypeException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidMimeTypeException">Thrown if the value is not a valid MimeType.</exception>
     public readonly record struct MimeType : IValueType<string, MimeType>
     {
         #region fields
@@ -77,9 +77,9 @@ namespace Smart.ValueTypes.Types.Web
         /// Initializes a new instance of the <see cref="MimeType"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidMimeTypeException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidMimeTypeException">Thrown if the value is not a valid MimeType.</exception>
         public MimeType(string value)
         {
             var result = ValidateFormat(ref value);

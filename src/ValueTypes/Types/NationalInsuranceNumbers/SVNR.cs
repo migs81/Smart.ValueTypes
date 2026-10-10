@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.NationalInsuranceNumbers
     /// Value type for the austrian national insurance number (Sozialversicherungsnummer).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidSvnrException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidSvnrException">Thrown if the value is not a valid SVNR.</exception>
     public readonly record struct SVNR : IValueType<string, SVNR>
     {
         #region fields
@@ -47,9 +47,9 @@ namespace Smart.ValueTypes.Types.NationalInsuranceNumbers
         /// Initializes a new instance of the <see cref="SVNR"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidSvnrException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidSvnrException">Thrown if the value is not a valid SVNR.</exception>
         public SVNR(string value)
         {
             var result = ValidateFormat(ref value);

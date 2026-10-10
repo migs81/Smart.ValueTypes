@@ -7,7 +7,7 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
     /// Value type for celsius temperatures.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidCelsiusException"></exception>
+    /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
     public readonly record struct Celsius : IValueType<double, Celsius>, ITemperature
     {
         #region fields
@@ -41,7 +41,7 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
         /// Initializes a new instance of the <see cref="Celsius"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidCelsiusException"></exception>
+        /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
         public Celsius(double value)
         {
             var result = ValidateFormat(ref value);
@@ -61,28 +61,28 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
         /// Initializes a new instance of the <see cref="Celsius"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidCelsiusException"></exception>
+        /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
         public Celsius(int value) : this((double)value) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Celsius"/> struct.
         /// </summary>
         /// <param name="kelvin"></param>
-        /// <exception cref="InvalidCelsiusException"></exception>
+        /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
         public Celsius(Kelvin kelvin) : this(FromKelvin(kelvin)) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Celsius"/> struct.
         /// </summary>
         /// <param name="fahrenheit"></param>
-        /// <exception cref="InvalidCelsiusException"></exception>
+        /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
         public Celsius(Fahrenheit fahrenheit) : this(FromFahrenheit(fahrenheit)) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Celsius"/> struct.
         /// </summary>
         /// <param name="reaumur"></param>
-        /// <exception cref="InvalidCelsiusException"></exception>
+        /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
         public Celsius(Reaumur reaumur) : this(FromReaumur(reaumur)) { }
         
         // required for internal initialization

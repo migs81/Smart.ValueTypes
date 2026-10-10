@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Identifiers
     /// Value type for identifying securities in the German market (Wertpapierkennnummer).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidWknException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidWknException">Thrown if the value is not a valid WKN.</exception>
     public readonly record struct WKN : IValueType<string, WKN>
     {
         #region fields
@@ -40,9 +40,9 @@ namespace Smart.ValueTypes.Types.Identifiers
         /// Initializes a new instance of the <see cref="WKN"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidWknException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidWknException">Thrown if the value is not a valid WKN.</exception>
         public WKN(string value)
         {
             var result = ValidateFormat(ref value);

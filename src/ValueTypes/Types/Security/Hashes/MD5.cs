@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Security.Hashes
     /// Value type for Message-Digest Algorithm 5 (MD5).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidMd5Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidMd5Exception">Thrown if the value is not a valid MD5.</exception>
     public readonly record struct MD5 : IValueType<string, MD5>
     {
         #region fields
@@ -42,8 +42,8 @@ namespace Smart.ValueTypes.Types.Security.Hashes
         /// Initializes a new instance of the <see cref="MD5"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="InvalidMd5Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="InvalidMd5Exception">Thrown if the value is not a valid MD5.</exception>
         public MD5(string value)
         {
             var result = ValidateFormat(ref value);

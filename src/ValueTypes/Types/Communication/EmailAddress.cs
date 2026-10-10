@@ -12,9 +12,9 @@ namespace Smart.ValueTypes.Types.Communication
     /// It does not support quoted local parts, comments, or domain literals.
     /// </remarks>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidEmailAddressException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidEmailAddressException">Thrown if the value is not a valid EmailAddress.</exception>
     public readonly record struct EmailAddress : IValueType<string, EmailAddress>
     {
         #region fields
@@ -74,9 +74,9 @@ namespace Smart.ValueTypes.Types.Communication
         /// Initializes a new instance of the <see cref="EmailAddress"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidEmailAddressException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidEmailAddressException">Thrown if the value is not a valid EmailAddress.</exception>
         public EmailAddress(string value)
         {
             var result = ValidateFormat(ref value);

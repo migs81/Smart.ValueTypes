@@ -8,7 +8,7 @@ namespace Smart.ValueTypes.Types.Coordinates
     /// Value type for a latitude.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidLatitudeException"></exception>
+    /// <exception cref="InvalidLatitudeException">Thrown if the value is not a valid Latitude.</exception>
     public readonly record struct Latitude : IValueType<double, Latitude>
     {
         #region fields
@@ -40,7 +40,7 @@ namespace Smart.ValueTypes.Types.Coordinates
         /// Initializes a new instance of the <see cref="Latitude"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidLatitudeException"></exception>
+        /// <exception cref="InvalidLatitudeException">Thrown if the value is not a valid Latitude.</exception>
         public Latitude(double value)
         {
             var result = ValidateFormat(ref value);

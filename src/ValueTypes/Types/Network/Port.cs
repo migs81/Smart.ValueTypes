@@ -8,7 +8,7 @@ namespace Smart.ValueTypes.Types.Network
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidPortException"></exception>
+    /// <exception cref="InvalidPortException">Thrown if the value is not a valid Port.</exception>
     public readonly record struct Port : IValueType<double, Port>
     {
         #region fields
@@ -40,7 +40,7 @@ namespace Smart.ValueTypes.Types.Network
         /// Initializes a new instance of the <see cref="Port"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidPortException"></exception>
+        /// <exception cref="InvalidPortException">Thrown if the value is not a valid Port.</exception>
         public Port(double value)
         {
             var result = ValidateFormat(ref value);

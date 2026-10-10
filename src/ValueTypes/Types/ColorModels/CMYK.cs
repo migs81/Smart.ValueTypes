@@ -11,7 +11,7 @@ namespace Smart.ValueTypes.Types.ColorModels
     /// Key: 0 – 1
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidCmykException"></exception>
+    /// <exception cref="InvalidCmykException">Thrown if the value is not a valid CMYK.</exception>
     public readonly record struct CMYK : IValueType<float, float, float, float, CMYK>
     {
         #region fields
@@ -55,7 +55,7 @@ namespace Smart.ValueTypes.Types.ColorModels
         /// <param name="magenta">0 – 1</param>
         /// <param name="yellow">0 – 1</param>
         /// <param name="key">0 – 1</param>
-        /// <exception cref="InvalidCmykException"></exception>
+        /// <exception cref="InvalidCmykException">Thrown if the value is not a valid CMYK.</exception>
         public CMYK(float cyan, float magenta, float yellow, float key)
         {
             var result = ValidateFormat(ref cyan, ref magenta, ref yellow, ref key);

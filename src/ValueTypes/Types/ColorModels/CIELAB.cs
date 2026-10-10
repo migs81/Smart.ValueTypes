@@ -10,7 +10,7 @@ namespace Smart.ValueTypes.Types.ColorModels
     /// BlueToYellow: -128 - +127
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidCielabException"></exception>
+    /// <exception cref="InvalidCielabException">Thrown if the value is not a valid CIELAB.</exception>
     public readonly record struct CIELAB : IValueType<float, float, float, CIELAB>
     {
         #region fields
@@ -49,7 +49,7 @@ namespace Smart.ValueTypes.Types.ColorModels
         /// <param name="lightness">0 - 100</param>
         /// <param name="greenToRed">-128 - +127</param>
         /// <param name="blueToYellow">-128 - +127</param>
-        /// <exception cref="InvalidCielabException"></exception>
+        /// <exception cref="InvalidCielabException">Thrown if the value is not a valid CIELAB.</exception>
         public CIELAB(float lightness, float greenToRed, float blueToYellow)
         {
             var result = ValidateFormat(ref lightness, ref greenToRed, ref blueToYellow);

@@ -3,10 +3,10 @@
     /// <summary>
     /// Represents a temperature value with support for multiple units (Celsius, Fahrenheit, Kelvin)
     /// </summary>
-    /// <exception cref="InvalidCelsiusException"></exception>
-    /// <exception cref="InvalidKelvinException"></exception>
-    /// <exception cref="InvalidFahrenheitException"></exception>
-    /// <exception cref="InvalidReaumurException"></exception>
+    /// <exception cref="InvalidCelsiusException">Thrown if the value is not a valid Celsius.</exception>
+    /// <exception cref="InvalidKelvinException">Thrown if the value is not a valid Kelvin.</exception>
+    /// <exception cref="InvalidFahrenheitException">Thrown if the value is not a valid Fahrenheit.</exception>
+    /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
     public readonly record struct Temperature
     {
         #region properties

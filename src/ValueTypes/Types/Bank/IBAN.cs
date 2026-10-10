@@ -5,12 +5,12 @@ using Smart.ValueTypes.Interfaces;
 namespace Smart.ValueTypes.Types.Bank
 {
     /// <summary>
-    /// Value type for IBANs.l
+    /// Value type for IBANs.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIbanException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIbanException">Thrown if the value is not a valid IBAN.</exception>
     public readonly record struct IBAN : IValueType<string, IBAN>
     {
         #region fields
@@ -47,9 +47,9 @@ namespace Smart.ValueTypes.Types.Bank
         /// Initializes a new instance of the <see cref="IBAN"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIbanException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIbanException">Thrown if the value is not a valid IBAN.</exception>
         public IBAN(string value)
         {
             var result = ValidateFormat(ref value);

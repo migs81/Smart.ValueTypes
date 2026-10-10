@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Text
     /// Value type for a none-empty string.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidNonEmptyStringException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidNonEmptyStringException">Thrown if the value is not a valid NonEmptyString.</exception>
     public readonly record struct NonEmptyString : IValueType<int, NonEmptyString>
     {
         #region fields
@@ -40,9 +40,9 @@ namespace Smart.ValueTypes.Types.Text
         /// Initializes a new instance of the <see cref="NonEmptyString"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidNonEmptyStringException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidNonEmptyStringException">Thrown if the value is not a valid NonEmptyString.</exception>
         public NonEmptyString(string value)
         {
             var result = ValidateFormat(ref value);

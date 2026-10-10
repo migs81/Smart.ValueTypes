@@ -7,8 +7,8 @@ namespace Smart.ValueTypes.Types.Web
     /// Value type for Url's.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidUrlException"></exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidUrlException">Thrown if the value is not a valid Url.</exception>
     public readonly record struct Url : IValueType<string, Url>
     {
         #region fields
@@ -129,7 +129,7 @@ namespace Smart.ValueTypes.Types.Web
         /// Initializes a new instance of the <see cref="Url"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
         public Url(string value)
         {
             var result = ValidateFormat(ref value);

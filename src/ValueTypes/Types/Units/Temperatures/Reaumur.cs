@@ -7,7 +7,7 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
     /// Value type for celsius temperatures.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidReaumurException"></exception>
+    /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
     public readonly record struct Reaumur : IValueType<double, Reaumur>, ITemperature
     {
         #region fields
@@ -41,7 +41,7 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
         /// Initializes a new instance of the <see cref="Reaumur"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidReaumurException"></exception>
+        /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
         public Reaumur(double value)
         {
             var result = ValidateFormat(ref value);
@@ -61,28 +61,28 @@ namespace Smart.ValueTypes.Types.Units.Temperatures
         /// Initializes a new instance of the <see cref="Reaumur"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidReaumurException"></exception>
+        /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
         public Reaumur(int value) : this((double)value) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Reaumur"/> struct.
         /// </summary>
         /// <param name="celsius"></param>
-        /// <exception cref="InvalidReaumurException"></exception>
+        /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
         public Reaumur(Celsius celsius) : this(FromCelsius(celsius)) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Reaumur"/> struct.
         /// </summary>
         /// <param name="kelvin"></param>
-        /// <exception cref="InvalidReaumurException"></exception>
+        /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
         public Reaumur(Kelvin kelvin) : this(FromKelvin(kelvin)) { }
         
         /// <summary>
         /// Initializes a new instance of the <see cref="Reaumur"/> struct.
         /// </summary>
         /// <param name="fahrenheit"></param>
-        /// <exception cref="InvalidReaumurException"></exception>
+        /// <exception cref="InvalidReaumurException">Thrown if the value is not a valid Reaumur.</exception>
         public Reaumur(Fahrenheit fahrenheit) : this(FromFahrenheit(fahrenheit)) { }
         
         // required for internal initialization

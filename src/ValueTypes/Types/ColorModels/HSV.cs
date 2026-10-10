@@ -10,7 +10,7 @@ namespace Smart.ValueTypes.Types.ColorModels
     /// Value: 0 – 1
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="InvalidHsvException"></exception>
+    /// <exception cref="InvalidHsvException">Thrown if the value is not a valid HSV.</exception>
     public readonly record struct HSV : IValueType<float, float, float, HSV>
     {
         #region fields
@@ -49,7 +49,7 @@ namespace Smart.ValueTypes.Types.ColorModels
         /// <param name="hue">0 – 360°</param>
         /// <param name="saturation">0 – 1</param>
         /// <param name="value">0 – 1</param>
-        /// <exception cref="InvalidHsvException"></exception>
+        /// <exception cref="InvalidHsvException">Thrown if the value is not a valid HSV.</exception>
         public HSV(float hue, float saturation, float value)
         {
             var result = ValidateFormat(ref hue, ref saturation, ref value);

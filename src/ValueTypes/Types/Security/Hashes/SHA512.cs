@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Security.Hashes
     /// Value type for Secure Hash Algorithm 512 (SHA512).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidSha512Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidSha512Exception">Thrown if the value is not a valid SHA512.</exception>
     public readonly record struct SHA512 : IValueType<string, SHA512>
     {
         #region fields
@@ -42,8 +42,8 @@ namespace Smart.ValueTypes.Types.Security.Hashes
         /// Initializes a new instance of the <see cref="SHA512"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="InvalidSha512Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="InvalidSha512Exception">Thrown if the value is not a valid SHA512.</exception>
         public SHA512(string value)
         {
             var result = ValidateFormat(ref value);

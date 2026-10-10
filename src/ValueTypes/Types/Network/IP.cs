@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Network
     /// Value type for IP addresses.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIPException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIPException">Thrown if the value is not a valid IP.</exception>
     public readonly record struct IP : IValueType<string, IP>
     {
         #region fields
@@ -39,7 +39,7 @@ namespace Smart.ValueTypes.Types.Network
         /// Initializes a new instance of the <see cref="IP"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="InvalidIPException"></exception>
+        /// <exception cref="InvalidIPException">Thrown if the value is not a valid IP.</exception>
         public IP(string value)
         {
             if (IPv4.ValidateFormat(value) == IPv4.Validation.Ok)
@@ -63,7 +63,7 @@ namespace Smart.ValueTypes.Types.Network
         /// </summary>
         /// <param name="value"></param>
         /// <param name="type"></param>
-        /// <exception cref="InvalidIPException"></exception>
+        /// <exception cref="InvalidIPException">Thrown if the value is not a valid IP.</exception>
         public IP(string value, IPType type)
         {
             if (type == IPType.IPv4 && IPv4.ValidateFormat(value) != IPv4.Validation.Ok)

@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Network
     /// Value type for IPv6 addresses.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIPv6Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIPv6Exception">Thrown if the value is not a valid IPv6.</exception>
     public readonly record struct IPv6 : IValueType<string, IPv6>
     {
         #region fields
@@ -45,9 +45,9 @@ namespace Smart.ValueTypes.Types.Network
         /// Initializes a new instance of the <see cref="IPv6"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIPv6Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIPv6Exception">Thrown if the value is not a valid IPv6.</exception>
         public IPv6(string value)
         {
             var result = ValidateFormat(ref value);

@@ -7,9 +7,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
     /// Value type for the austrian municipality code (GKZ/Gemeindekennziffer).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidAustrianAddressCodeException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidAustrianAddressCodeException">Thrown if the value is not a valid AustrianAddressCode.</exception>
     public readonly record struct AustrianAddressCode : IValueType<int, AustrianAddressCode>
     {
         #region fields
@@ -40,9 +40,9 @@ namespace Smart.ValueTypes.Types.Address.Austria
         /// Initializes a new instance of the <see cref="AustrianAddressCode"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidAustrianAddressCodeException"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidAustrianAddressCodeException">Thrown if the value is not a valid AustrianAddressCode.</exception>
         public AustrianAddressCode(string value)
         {
             var result = ValidateFormat(ref value);

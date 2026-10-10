@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Network
     /// Value type for IPv4 addresses.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidIPv4Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidIPv4Exception">Thrown if the value is not a valid IPv4.</exception>
     public readonly record struct IPv4 : IValueType<string, IPv4>
     {
         #region fields
@@ -46,9 +46,9 @@ namespace Smart.ValueTypes.Types.Network
         /// Initializes a new instance of the <see cref="IPv4"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="InvalidIPv4Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+        /// <exception cref="InvalidIPv4Exception">Thrown if the value is not a valid IPv4.</exception>
         public IPv4(string value)
         {
             var result = ValidateFormat(ref value);

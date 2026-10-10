@@ -7,8 +7,8 @@ namespace Smart.ValueTypes.Types.Security
     /// Value type for passwords.
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="InvalidPasswordException"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="InvalidPasswordException">Thrown if the value is not a valid Password.</exception>
     public readonly record struct Password : IValueType<string, Password>
     {
         #region fields
@@ -58,7 +58,7 @@ namespace Smart.ValueTypes.Types.Security
         /// <param name="minLength"></param>
         /// <param name="maxLength"></param>
         /// <param name="requirements"></param>
-        /// <exception cref="InvalidPasswordException"></exception>
+        /// <exception cref="InvalidPasswordException">Thrown if the value is not a valid Password.</exception>
         public Password(string value, int minLength = 0, int maxLength = int.MaxValue, PasswordRequirements requirements = PasswordRequirements.None)
         {
             var result = ValidateFormat(ref value, ref minLength, ref maxLength, ref requirements);

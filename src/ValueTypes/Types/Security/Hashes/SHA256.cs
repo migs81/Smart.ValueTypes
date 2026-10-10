@@ -8,9 +8,9 @@ namespace Smart.ValueTypes.Types.Security.Hashes
     /// Value type for Secure Hash Algorithm 256 (SHA256).
     /// </summary>
     /// <seealso cref="IValueType{TValue,TThis}" />
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="ArgumentException"></exception>
-    /// <exception cref="InvalidSha256Exception"></exception>
+    /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+    /// <exception cref="ArgumentException">Thrown if the value is empty.</exception>
+    /// <exception cref="InvalidSha256Exception">Thrown if the value is not a valid SHA256.</exception>
     public readonly record struct SHA256 : IValueType<string, SHA256>
     {
         #region fields
@@ -42,8 +42,8 @@ namespace Smart.ValueTypes.Types.Security.Hashes
         /// Initializes a new instance of the <see cref="SHA256"/> struct.
         /// </summary>
         /// <param name="value"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="InvalidSha256Exception"></exception>
+        /// <exception cref="ArgumentNullException">Thrown if the value is null.</exception>
+        /// <exception cref="InvalidSha256Exception">Thrown if the value is not a valid SHA256.</exception>
         public SHA256(string value)
         {
             var result = ValidateFormat(ref value);
