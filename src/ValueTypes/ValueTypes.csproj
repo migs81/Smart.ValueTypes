@@ -5,6 +5,18 @@
     <RootNamespace>Smart.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
 	<LangVersion>default</LangVersion>
 	<TargetFrameworks>net10.0;net8.0</TargetFrameworks>
+    <Version>1.0.0</Version>
+
+    <PackageId>Smart.ValueTypes</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Migs81</Authors>
+    <Description>A collection of value types with built-in validation, focused on performance, reliability, and clear error handling.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/migs81/Smart.ValueTypes</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/migs81/Smart.ValueTypes</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>csharp;value-types;library</PackageTags>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 
   <ItemGroup>
